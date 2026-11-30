@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>نادي المشي — Walking Club</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --green: #1B6B45;
+      --dark: #124A30;
+      --light: #E3F2EA;
+      --amber: #F5A623;
+      --amber-soft: #FFF7E0;
+      --teal: #0E7C86;
+      --ink: #14211B;
+      --muted: #5A6B62;
+      --bg: #F7FAF8;
+      --white: #FFFFFF;
+      --error: #C62828;
+      --error-soft: #FDECEA;
+      --font: 'Cairo', sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font);
+      background: #E8EFEA;
+      color: var(--ink);
+      padding: 20px;
+      font-size: 14px;
+      line-height: 1.45;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    html.high-contrast-mode body {
+      background: #000000 !important;
+      color: #FFFFFF !important;
+    }
+    html.high-contrast-mode .phone,
+    html.high-contrast-mode .card,
+    html.high-contrast-mode .modal-card {
+      background: #0A0A0A !important;
+      color: #FFFFFF !important;
+      border: 2px solid #FFFFFF !important;
+    }
+    html.high-contrast-mode .btn-p,
+    html.high-contrast-mode .btn-sec,
+    html.high-contrast-mode .seg-btn.active {
+      background: #FFFFFF !important;
+      color: #000000 !important;
+      border: 2px solid #FFFFFF !important;
+    }
+    html.high-contrast-mode .muted,
+    html.high-contrast-mode .cap {
+      color: #E2E2E2 !important;
+    }
+
+    .simplified-mode .secondary-ui {
+      display: none !important;
+    }
+    .simplified-mode .adapt-highlight {
+      border: 2px solid var(--amber) !important;
+      background: #FFFDF4 !important;
+    }
+
+    .phone {
+      position: relative;
+      width: 390px;
+      max-width: 100%;
+      min-height: 780px;
+      background: var(--bg);
+      border-radius: 32px;
+      padding: 18px 16px 14px;
+      box-shadow: 0 14px 36px rgba(20, 33, 27, 0.14);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      overflow: hidden;
+    }
+
+    .screen {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+    }
+
+    .h1 { font-size: 25px; font-weight: 700; line-height: 1.25; }
+    .h2 { font-size: 18px; font-weight: 700; }
+    .muted { font-size: 13px; color: var(--muted); }
+    .cap { font-size: 12px; color: var(--muted); }
+
+    .top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      min-width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      border: 1px solid #DCE7E1;
+      background: var(--white);
+      color: var(--ink);
+      font-family: var(--font);
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .card {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 14px;
+      border: 1px solid #E5EEE9;
+    }
+
+    .hero-green {
+      background: var(--green);
+      color: var(--white);
+      border-radius: 20px;
+      padding: 18px;
+    }
+    .hero-green .cap { color: var(--light); }
+
+    .big-num {
+      font-size: 44px;
+      font-weight: 700;
+      direction: ltr;
+      text-align: left;
+      line-height: 1.15;
+      margin: 4px 0;
+    }
+
+    .bar-bg {
+      height: 8px;
+      background: rgba(255, 255, 255, 0.25);
+      border-radius: 99px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+    .bar-fill {
+      height: 100%;
+      background: var(--white);
+      border-radius: 99px;
+      transition: width 0.25s ease;
+    }
+
+    .btn-p {
+      width: 100%;
+      min-height: 54px;
+      border-radius: 16px;
+      border: none;
+      background: var(--green);
+      color: var(--white);
+      font-family: var(--font);
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-p:hover { background: var(--dark); }
+
+    .btn-sec {
+      width: 100%;
+      min-height: 52px;
+      border-radius: 16px;
+      border: 1px solid #DCE7E1;
+      background: var(--white);
+      color: var(--ink);
+      font-family: var(--font);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-del {
+      width: 100%;
+      min-height: 50px;
+      border-radius: 16px;
+      border: none;
+      background: var(--error);
+      color: var(--white);
+      font-family: var(--font);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .thumb {
+      width: 68px;
+      height: 54px;
+      border-radius: 12px;
+      background: linear-gradient(180deg, #DCF0E6 0%, #B4DEC8 55%, var(--green) 55%);
+      position: relative;
+      flex-shrink: 0;
+    }
+    .thumb::after {
+      content: "";
+      position: absolute;
+      top: 8px;
+      left: 11px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--amber);
+    }
+
+    /* شعار W المطابق للهوية */
+    .w-badge {
+      position: relative;
+      background: var(--green);
+      color: var(--white);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      user-select: none;
+    }
+    .w-badge::after {
+      content: "";
+      position: absolute;
+      background: var(--amber);
+      border-radius: 50%;
+    }
+    .w-badge.lg {
+      width: 78px;
+      height: 78px;
+      border-radius: 22px;
+      font-size: 38px;
+      line-height: 1;
+    }
+    .w-badge.lg::after {
+      width: 13px;
+      height: 13px;
+      top: 12px;
+      right: 14px;
+    }
+    .w-badge.sm {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      font-size: 17px;
+      line-height: 1;
+    }
+    .w-badge.sm::after {
+      width: 6px;
+      height: 6px;
+      top: 5px;
+      right: 6px;
+    }
+
+    .s2-features {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 4px;
+    }
+    .s2-feat {
+      background: #EBF4EF;
+      border-radius: 14px;
+      padding: 10px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .perm-card {
+      background: var(--white);
+      border-radius: 18px;
+      padding: 16px;
+      border: 1px solid #E5EEE9;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .home-indicator {
+      width: 118px;
+      height: 4px;
+      background: var(--ink);
+      border-radius: 999px;
+      margin: 6px auto 0;
+      opacity: 0.85;
+    }
+
+    .story-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .chips {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .chip {
+      height: 38px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid #D7E3DC;
+      background: var(--white);
+      color: var(--ink);
+      font-family: var(--font);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .chip.active {
+      background: var(--green);
+      color: var(--white);
+      border-color: var(--green);
+    }
+
+    .pill-green {
+      display: inline-block;
+      background: var(--green);
+      color: var(--white);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 99px;
+    }
+
+    .circle-stat {
+      width: 186px;
+      height: 186px;
+      border-radius: 50%;
+      background: var(--light);
+      margin: 6px auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 10px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .banner-warn {
+      background: var(--amber-soft);
+      border: 1px solid var(--amber);
+      border-radius: 14px;
+      padding: 12px;
+      font-size: 12px;
+    }
+
+    .banner-err {
+      background: var(--error-soft);
+      border: 1px solid var(--error);
+      color: var(--error);
+      border-radius: 14px;
+      padding: 12px;
+      font-size: 12px;
+    }
+
+    .milestone-toast {
+      background: var(--amber-soft);
+      border: 1.5px solid var(--amber);
+      border-radius: 14px;
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+    }
+
+    .overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(20, 33, 27, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 20;
+    }
+    .modal-card {
+      width: 100%;
+      background: var(--white);
+      border-radius: 24px;
+      padding: 20px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .seg-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: #E6EFEA;
+      border-radius: 12px;
+      padding: 4px;
+    }
+    .seg-btn {
+      height: 36px;
+      border: none;
+      border-radius: 9px;
+      background: transparent;
+      font-family: var(--font);
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .seg-btn.active {
+      background: var(--green);
+      color: var(--white);
+    }
+
+    .bars-wrap {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      align-items: end;
+      height: 110px;
+      padding-top: 16px;
+      border-bottom: 1px dashed #B9C9C0;
+    }
+    .bar-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+    }
+    .bar-rect {
+      width: 100%;
+      max-width: 22px;
+      background: var(--light);
+      border-radius: 6px 6px 0 0;
+    }
+    .bar-rect.today { background: var(--green); }
+
+    .bnav {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      background: var(--white);
+      border-top: 1px solid #E5EEE9;
+      padding: 6px 4px 4px;
+      border-radius: 20px;
+    }
+    .bnav-btn {
+      min-height: 48px;
+      border: none;
+      background: transparent;
+      border-radius: 14px;
+      font-family: var(--font);
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      cursor: pointer;
+    }
+    .bnav-btn.active {
+      background: var(--light);
+      color: var(--dark);
+      font-weight: 700;
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="phone" id="phone">
+    <!-- S1: شاشة البداية -->
+    <div class="screen" id="s1" style="cursor:pointer;" title="اضغط للمتابعة">
+      <div style="flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:10px;">
+        <div class="w-badge lg">w</div>
+        <h1 class="h1" style="color:var(--green); font-size:28px; margin-top:4px;">نادي المشي</h1>
+        <p class="muted">لكل خطوة حكاية.</p>
+      </div>
+      <p class="cap" style="text-align:center; margin-bottom:4px;">امشِ. استمع. اكتشف.</p>
+      <div class="home-indicator"></div>
+    </div>
+
+    <!-- S2: الترحيب -->
+    <div class="screen hidden" id="s2">
+      <div class="top-row" style="justify-content:flex-end; gap:10px;">
+        <strong style="font-size:17px; font-weight:700;">نادي المشي</strong>
+        <div class="w-badge sm">w</div>
+      </div>
+
+      <div class="thumb" style="width:100%; height:205px; border-radius:22px;"></div>
+
+      <div style="text-align:center; margin-top:4px;">
+        <h1 class="h1" style="font-size:26px;">خطوات بسيطة.<br />وعالم من الحكايات.</h1>
+        <p class="muted" style="margin-top:8px;">
+          حوّل مشيك اليومي إلى رحلة اكتشاف.<br />
+          استمع، أنجز، وافتح حكايات جديدة.
+        </p>
+      </div>
+
+      <div class="s2-features">
+        <div class="s2-feat">
+          <span>🎁</span>
+          <span>افتح</span>
+        </div>
+        <div class="s2-feat">
+          <span>✓</span>
+          <span>أنجز</span>
+        </div>
+        <div class="s2-feat">
+          <span>📖</span>
+          <span>استمع</span>
+        </div>
+        <div class="s2-feat">
+          <span>🚶</span>
+          <span>امشِ</span>
+        </div>
+      </div>
+
+      <div style="margin-top:auto;">
+        <button type="button" class="btn-p" id="s2-start">ابدأ الآن</button>
+        <p class="cap" style="text-align:center; margin-top:8px;">مغامرتك القادمة تبدأ بخطوة.</p>
+        <div class="home-indicator"></div>
+      </div>
+    </div>
+
+    <!-- S3: الأذونات -->
+    <div class="screen hidden" id="s3">
+      <div style="margin-top:8px;">
+        <strong style="font-size:16px; font-weight:700; display:block; margin-bottom:14px;">اجعل لكل خطوة قيمة</strong>
+        <h1 class="h1" style="font-size:26px;">أذونات بسيطة.<br />رفيق أفضل لخطواتك.</h1>
+        <p class="muted" style="margin-top:8px;">
+          القرار لك. يمكنك تغيير هذه الأذونات<br />
+          في أي وقت من إعدادات هاتفك.
+        </p>
+      </div>
+
+      <div class="perm-card">
+        <div>
+          <strong style="font-size:15px; font-weight:700; display:block;">الحركة واللياقة</strong>
+          <p class="cap" style="margin-top:4px; line-height:1.5;">
+            نحسب خطواتك أثناء المشي،<br />
+            حتى وهاتفك في جيبك.
+          </p>
+        </div>
+        <span style="font-size:20px;">🚶</span>
+      </div>
+
+      <div class="perm-card">
+        <div>
+          <strong style="font-size:15px; font-weight:700; display:block;">تذكير لطيف</strong>
+          <p class="cap" style="margin-top:4px; line-height:1.5;">
+            تذكيرات بالمشي وإشعارات<br />
+            عند توفر مكافأة جديدة.
+          </p>
+        </div>
+        <span style="font-size:18px;">🔔</span>
+      </div>
+
+      <div style="margin-top:auto; display:flex; flex-direction:column; gap:10px;">
+        <button type="button" class="btn-p" id="s3-allow">السماح</button>
+        <button type="button" class="btn-sec" id="s3-deny">ليس الآن</button>
+        <div class="home-indicator"></div>
+      </div>
+    </div>
+
+    <!-- S4: الرئيسية (+ E1) -->
+    <div class="screen hidden" id="s4">
+      <div class="top-row">
+        <div>
+          <h1 class="h1">يوم جميل للمشي</h1>
+          <p class="muted">أهلاً بعودتك أيها المستكشف</p>
+        </div>
+        <button type="button" class="icon-btn" id="s4-gear" title="الإعدادات" data-track-id="s4-settings">⚙</button>
+      </div>
+
+      <div class="banner-warn hidden" id="e1-banner">
+        <strong>تتبع الخطوات متوقف</strong>
+        <p class="cap">يمكنك المتابعة بالصوت فقط أو تفعيل الحركة الآن.</p>
+        <div style="display:flex; gap:8px; margin-top:8px;">
+          <button type="button" class="chip active" id="e1-enable">تفعيل الآن</button>
+          <button type="button" class="chip" id="e1-later">ليس الآن</button>
+        </div>
+      </div>
+
+      <div class="hero-green" data-track-id="s4-steps-card">
+        <div class="top-row" style="font-size:13px;">
+          <span>خطوات اليوم</span>
+          <span>👟</span>
+        </div>
+        <div class="big-num" id="s4-steps">٤,٢١٥</div>
+        <p class="cap secondary-ui" id="s4-goal-text">من ٨,٠٠٠ خطوة • ٥٣٪ من هدفك</p>
+        <div class="bar-bg"><div class="bar-fill" id="s4-bar" style="width:53%;"></div></div>
+      </div>
+
+      <div class="h2" style="font-size:15px;">مقترحة لك</div>
+      <div class="card adapt-highlight" data-track-id="s4-suggested-story">
+        <div class="story-item" id="s4-open-story">
+          <div>
+            <strong style="font-size:15px;" id="s4-story-title">درب الصحراء</strong>
+            <div class="cap" id="s4-story-meta">١٢ دقيقة • تاريخ محلي</div>
+          </div>
+          <div class="thumb"></div>
+        </div>
+        <div class="cap secondary-ui" style="color:#2B6CB0; margin-top:8px;">
+          لماذا هذه القصة؟ لأنك تمشي عادةً في الصباح.
+        </div>
+      </div>
+
+      <button type="button" class="btn-p" id="s4-start-walk" data-track-id="s4-start-walk">ابدأ المشي</button>
+
+      <div class="card secondary-ui" style="background:var(--light); display:flex; align-items:center; gap:10px;">
+        <span style="font-size:20px;">🎁</span>
+        <div>
+          <strong style="font-size:13px;">حكاية جديدة تقترب منك</strong>
+          <div class="cap">٧٨٥ خطوة لمكافأة الـ ٥,٠٠٠ خطوة</div>
+        </div>
+      </div>
+
+      <div class="card secondary-ui">
+        <label for="goal-input" class="cap" style="font-weight:700; display:block;">
+          تعديل هدف اليوم
+        </label>
+        <div style="display:flex; gap:8px; margin-top:6px;">
+          <input
+            id="goal-input"
+            type="number"
+            placeholder="١,٠٠٠ إلى ٣٠,٠٠٠"
+            data-track-id="goal-input"
+            style="flex:1; height:40px; border-radius:10px; border:1px solid #C6D5CD; padding:0 10px; font-family:var(--font);"
+          />
+          <button type="button" class="chip active" id="goal-save" data-track-id="save-goal">حفظ</button>
+        </div>
+        <div class="banner-err hidden" id="goal-err" style="margin-top:8px;"></div>
+      </div>
+    </div>
+
+    <!-- S5: مكتبة القصص -->
+    <div class="screen hidden" id="s5">
+      <h1 class="h1">اكتشف حكايتك القادمة</h1>
+      <p class="muted">حكايات جميلة، ورفقة أجمل.</p>
+      <div class="chips" id="s5-filters">
+        <button type="button" class="chip active" data-cat="الكل">الكل</button>
+        <button type="button" class="chip" data-cat="إيجابية">إيجابية</button>
+        <button type="button" class="chip" data-cat="دينية">دينية</button>
+        <button type="button" class="chip" data-cat="تاريخ">تاريخ</button>
+      </div>
+      <div id="s5-list" style="display:flex; flex-direction:column; gap:8px;"></div>
+    </div>
+
+    <!-- S6: تفاصيل القصة -->
+    <div class="screen hidden" id="s6">
+      <div class="top-row">
+        <button type="button" class="icon-btn" id="s6-back">→</button>
+        <strong class="h2">تفاصيل القصة</strong>
+        <span style="width:48px;"></span>
+      </div>
+      <div class="thumb" style="width:100%; height:150px; border-radius:18px;"></div>
+      <h1 class="h1" id="s6-title">درب الصحراء</h1>
+      <p class="cap" id="s6-meta">١٢ دقيقة • تاريخ محلي</p>
+      <div class="card">
+        <p class="muted" id="s6-desc">
+          رحلة صوتية تأخذك عبر مسارات الصحراء القديمة وحكايات الصبر والاهتداء أثناء خطواتك.
+        </p>
+      </div>
+      <button type="button" class="btn-p" id="s6-select" style="margin-top:auto;">اختيار القصة</button>
+    </div>
+
+    <!-- S7: الإعدادات -->
+    <div class="screen hidden" id="s7">
+      <div class="top-row">
+        <button type="button" class="icon-btn" id="s7-back">→</button>
+        <strong class="h2">الإعدادات</strong>
+        <span style="width:48px;"></span>
+      </div>
+      <div class="card">
+        <strong style="font-size:14px;">تذكير يومي</strong>
+        <p class="cap">تذكير لطيف للمشي في الوقت المفضل.</p>
+      </div>
+      <div class="card">
+        <strong style="font-size:14px; display:block; margin-bottom:8px;">اللغة</strong>
+        <div class="chips">
+          <button type="button" class="chip active">العربية</button>
+          <button type="button" class="chip">English</button>
+        </div>
+      </div>
+      <div class="card">
+        <strong style="font-size:14px; display:block; margin-bottom:8px;">حجم الخط</strong>
+        <div class="chips">
+          <button type="button" class="chip" data-scale="small">صغير</button>
+          <button type="button" class="chip active" data-scale="normal">افتراضي</button>
+          <button type="button" class="chip" data-scale="large">كبير</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- S8: الجولة النشطة (+ S11 + E2) -->
+    <div class="screen hidden" id="s8">
+      <div class="top-row">
+        <div>
+          <h1 class="h1">جولتك</h1>
+          <p class="muted">كل خطوة اكتشاف جديد.</p>
+        </div>
+        <span class="pill-green" id="s8-status">مباشر</span>
+      </div>
+
+      <div class="milestone-toast hidden" id="s11-banner">
+        <div>
+          <strong>وصلت إلى إنجاز جديد</strong>
+          <div class="cap">تم فتح قصة مكافأة جديدة.</div>
+        </div>
+        <div style="display:flex; gap:6px;">
+          <button type="button" class="chip active" id="s11-open">فتح المكافأة</button>
+          <button type="button" class="chip" id="s11-later">لاحقاً</button>
+        </div>
+      </div>
+
+      <div class="circle-stat" data-track-id="s8-steps-circle">
+        <span style="font-size:20px;">🚶</span>
+        <div class="big-num" style="color:var(--ink); text-align:center; font-size:38px;" id="s8-steps">٤,٢١٥</div>
+        <span class="cap">خطوات هذه الجولة</span>
+        <span class="cap secondary-ui">٥٣٪ من هدفك اليومي</span>
+      </div>
+
+      <div class="grid-2 secondary-ui">
+        <div class="card" style="text-align:center;">
+          <strong style="font-size:16px; display:block;">٣٢:١٠</strong>
+          <span class="cap">المدة</span>
+        </div>
+        <div class="card" style="text-align:center;">
+          <strong style="font-size:16px; display:block;">٣,٢ كم</strong>
+          <span class="cap">المسافة</span>
+        </div>
+      </div>
+
+      <div class="hero-green" style="background:var(--dark); padding:14px;" data-track-id="s8-player">
+        <div class="top-row">
+          <div>
+            <strong id="s8-story">درب الصحراء</strong>
+            <div class="cap" id="s8-play-state">قيد التشغيل • تاريخ محلي</div>
+          </div>
+          <div style="display:flex; gap:6px;">
+            <button type="button" class="chip" id="s8-sim-milestone">إنجاز</button>
+            <button type="button" class="chip" id="s8-sim-e2">تعذر القصة</button>
+          </div>
+        </div>
+        <div class="bar-bg"><div class="bar-fill" style="width:40%;"></div></div>
+        <div class="top-row" style="font-size:11px; margin-top:4px; opacity:0.9;">
+          <span>٤:٣٢</span>
+          <span>١٢:٠٠</span>
+        </div>
+      </div>
+
+      <div class="banner-err hidden" id="e2-banner">
+        <strong>تعذر تحميل القصة</strong>
+        <p class="cap" style="color:var(--error);">خطواتك ما زالت تُحسب تلقائياً دون توقف.</p>
+        <div style="display:flex; gap:8px; margin-top:8px;">
+          <button type="button" class="chip active" id="e2-retry">إعادة المحاولة</button>
+          <button type="button" class="chip" id="e2-other">قصة أخرى</button>
+        </div>
+      </div>
+
+      <button type="button" class="btn-sec" id="s8-pause" data-track-id="s8-pause">إيقاف مؤقت</button>
+      <button type="button" class="btn-del" id="s8-end" data-track-id="s8-end">إنهاء الجولة</button>
+    </div>
+
+    <!-- S9: الجولة متوقفة مؤقتاً -->
+    <div class="screen hidden" id="s9">
+      <div class="top-row">
+        <div>
+          <h1 class="h1">جولتك</h1>
+          <p class="muted">الجولة متوقفة مؤقتاً.</p>
+        </div>
+        <span class="chip" style="background:var(--amber-soft); border-color:var(--amber);">متوقف مؤقتاً</span>
+      </div>
+      <div class="circle-stat">
+        <div class="big-num" style="color:var(--ink); text-align:center; font-size:38px;">٤,٢١٥</div>
+        <span class="cap">خطوات هذه الجولة</span>
+      </div>
+      <button type="button" class="btn-p" id="s9-resume" style="margin-top:auto;">استئناف الجولة</button>
+      <button type="button" class="btn-del" id="s9-end">إنهاء الجولة</button>
+    </div>
+
+    <!-- S12: ملخص الجولة -->
+    <div class="screen hidden" id="s12">
+      <h1 class="h1">اكتملت الجولة</h1>
+      <p class="muted">إنجاز يستحق الفخر.</p>
+      <div class="hero-green">
+        <span class="cap">مجموع الخطوات</span>
+        <div class="big-num">٥,٠٠٠</div>
+        <p class="cap">تم تحقيق هدف الجولة بنجاح</p>
+      </div>
+      <div class="grid-2">
+        <div class="card" style="text-align:center;">
+          <strong>٣٨:٢٠</strong>
+          <div class="cap">المدة</div>
+        </div>
+        <div class="card" style="text-align:center;">
+          <strong>٣,٨ كم</strong>
+          <div class="cap">المسافة</div>
+        </div>
+        <div class="card" style="text-align:center;">
+          <strong>١٧٦</strong>
+          <div class="cap">سعرة حرارية</div>
+        </div>
+        <div class="card" style="text-align:center;">
+          <strong>٦٣٪</strong>
+          <div class="cap">الهدف اليومي</div>
+        </div>
+      </div>
+      <button type="button" class="btn-p" id="s12-progress">عرض التقدم</button>
+      <button type="button" class="btn-sec" id="s12-done">تم</button>
+    </div>
+
+    <!-- S13: التقدم (+ E6) -->
+    <div class="screen hidden" id="s13">
+      <h1 class="h1">تقدمك</h1>
+      <div class="seg-switch">
+        <button type="button" class="seg-btn" id="s13-day">يوم</button>
+        <button type="button" class="seg-btn active" id="s13-week">أسبوع</button>
+      </div>
+
+      <div id="s13-week-box" style="display:flex; flex-direction:column; gap:10px;">
+        <div class="card">
+          <span class="cap">هذا الأسبوع</span>
+          <div class="big-num" style="color:var(--ink); text-align:right; font-size:32px;">٣٢,٤٥٠</div>
+          <p class="cap">٢٤,٧ كم • ٤ جولات • نحو ١,٤٢٠ سعرة</p>
+        </div>
+
+        <div class="card">
+          <strong style="font-size:14px;">الخطوات بالآلاف</strong>
+          <div class="bars-wrap">
+            <div class="bar-col"><span>٤,٢</span><div class="bar-rect" style="height:42px;"></div></div>
+            <div class="bar-col"><span>٦,٨</span><div class="bar-rect" style="height:68px;"></div></div>
+            <div class="bar-col"><span>٣,١</span><div class="bar-rect" style="height:31px;"></div></div>
+            <div class="bar-col"><span>٥,٤</span><div class="bar-rect" style="height:54px;"></div></div>
+            <div class="bar-col"><span>٢,٦</span><div class="bar-rect" style="height:26px;"></div></div>
+            <div class="bar-col"><span>٣,٩</span><div class="bar-rect" style="height:39px;"></div></div>
+            <div class="bar-col"><span>٦,٥</span><div class="bar-rect today" style="height:65px;"></div></div>
+          </div>
+          <div style="display:grid; grid-template-columns:repeat(7,1fr); text-align:center; font-size:11px; color:var(--muted); margin-top:6px;">
+            <span>أحد</span><span>سبت</span><span>جمع</span><span>خمي</span><span>أرب</span><span>ثلا</span><span>إثن</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <strong style="font-size:14px;">اليوم - جولة صباحية</strong>
+          <div class="cap">٥,٠٠٠ خطوة • ٣,٨ كم • ٣٨ دقيقة</div>
+        </div>
+      </div>
+
+      <div class="card hidden" id="e6-empty" style="text-align:center; padding:28px 16px;">
+        <strong class="h2" style="display:block; margin-bottom:6px;">لا توجد جولات بعد</strong>
+        <p class="cap" style="margin-bottom:14px;">ستظهر جولتك الأولى هنا بعد أن تنتهي منها.</p>
+        <button type="button" class="btn-p" id="e6-start">ابدأ المشي</button>
+      </div>
+    </div>
+
+    <!-- S14: المكافآت -->
+    <div class="screen hidden" id="s14">
+      <h1 class="h1">مكافآتك من القصص</h1>
+      <div class="card" style="background:var(--light);">
+        <strong style="font-size:14px;">فصلك القادم: باقي ٣,٠٠٠ خطوة</strong>
+        <div class="bar-bg" style="background:rgba(27,107,69,0.2);">
+          <div class="bar-fill" style="width:65%; background:var(--green);"></div>
+        </div>
+      </div>
+      <div class="card story-item" id="s14-open-reward">
+        <div>
+          <span class="pill-green" style="background:var(--amber); color:var(--ink); margin-bottom:4px;">مفتوحة</span>
+          <strong style="font-size:15px; display:block;">على هدي النجوم</strong>
+          <span class="cap">١٤ دقيقة • تاريخ محلي</span>
+        </div>
+        <div class="thumb"></div>
+      </div>
+      <div class="card" style="opacity:0.65;">
+        <strong style="font-size:14px; display:block;">🔒 الحديقة الهادئة</strong>
+        <span class="cap">تُفتح عند ٨,٠٠٠ خطوة</span>
+      </div>
+    </div>
+
+    <!-- S15: تم فتح المكافأة -->
+    <div class="screen hidden" id="s15">
+      <div class="top-row">
+        <button type="button" class="icon-btn" id="s15-back">→</button>
+        <span class="pill-green" style="background:var(--amber); color:var(--ink);">تم الفتح • ٥,٠٠٠ خطوة</span>
+        <span style="width:48px;"></span>
+      </div>
+      <div class="thumb" style="width:100%; height:140px; border-radius:18px;"></div>
+      <h1 class="h1">على هدي النجوم</h1>
+      <p class="cap">١٤ دقيقة • تاريخ محلي</p>
+      <p class="muted">امشِ تحت سماء مفتوحة، واكتشف كيف اهتدى رحالة الصحراء بالنجوم. أصبحت ملكك الآن.</p>
+      <button type="button" class="btn-p" id="s15-play" style="margin-top:auto;">استمع الآن</button>
+      <button type="button" class="btn-sec" id="s15-save">حفظ للجولة القادمة</button>
+    </div>
+
+    <!-- S10: نافذة تأكيد إنهاء الجولة -->
+    <div class="overlay hidden" id="s10-modal">
+      <div class="modal-card">
+        <h2 class="h2">هل تريد إنهاء الجولة؟</h2>
+        <p class="muted">سيتم حفظ تقدمك الحالي وإظهار ملخص الجولة.</p>
+        <button type="button" class="btn-del" id="s10-confirm">إنهاء الجولة</button>
+        <button type="button" class="btn-sec" id="s10-cancel">إلغاء</button>
+      </div>
+    </div>
+
+    <!-- شريط التنقل السفلي -->
+    <nav class="bnav" id="bnav" aria-label="التنقل السفلي">
+      <button type="button" class="bnav-btn active" data-screen="s4">
+        <span>🏠</span>
+        <span>الرئيسية</span>
+      </button>
+      <button type="button" class="bnav-btn" data-screen="s5">
+        <span>📖</span>
+        <span>القصص</span>
+      </button>
+      <button type="button" class="bnav-btn" data-screen="s13">
+        <span>📊</span>
+        <span>التقدم</span>
+      </button>
+      <button type="button" class="bnav-btn" data-screen="s14">
+        <span>🎁</span>
+        <span>المكافآت</span>
+      </button>
+    </nav>
+  </div>
+
+  <script>
+    class WalkingClubSensor {
+      constructor({ dwellMs = 3500, errorThreshold = 2, onAdapt }) {
+        this.dwellMs = dwellMs;
+        this.errorThreshold = errorThreshold;
+        this.onAdapt = onAdapt;
+        this.target = null;
+        this.timer = null;
+        this.errors = 0;
+        this.fieldErrs = new Map();
+        this.logs = [];
+        this._bind();
+      }
+
+      _id(el) {
+        return el?.dataset?.trackId || el?.id || "element";
+      }
+
+      _bind() {
+        document.addEventListener("pointerenter", (e) => {
+          const el = e.target.closest?.("[data-track-id]");
+          if (el) this._start(el);
+        }, true);
+
+        document.addEventListener("pointerleave", (e) => {
+          const el = e.target.closest?.("[data-track-id]");
+          if (el && el === this.target) this._stop();
+        }, true);
+
+        document.addEventListener("focusin", (e) => {
+          const el = e.target.closest?.("[data-track-id]");
+          if (el) this._start(el);
+        }, true);
+      }
+
+      _start(el) {
+        this._stop();
+        this.target = el;
+        this.timer = setTimeout(() => {
+          if (!this.target) return;
+          this.logs.push({ time: new Date().toISOString(), type: "hesitation", target: this._id(this.target) });
+          this.onAdapt("hesitation");
+        }, this.dwellMs);
+      }
+
+      _stop() {
+        clearTimeout(this.timer);
+        this.target = null;
+      }
+
+      recordError(el, msg) {
+        const k = this._id(el);
+        const c = (this.fieldErrs.get(k) || 0) + 1;
+        this.fieldErrs.set(k, c);
+        this.errors += 1;
+        this.logs.push({ time: new Date().toISOString(), type: "error", target: k, msg });
+        if (c >= this.errorThreshold || this.errors >= this.errorThreshold + 1) {
+          this.onAdapt("errors");
+        }
+      }
+    }
+
+    const stories = [
+      { title: "درب الصحراء", meta: "١٢ دقيقة • تاريخ محلي", cat: "تاريخ", desc: "رحلة صوتية تأخذك عبر مسارات الصحراء القديمة وحكايات الصبر والاهتداء أثناء خطواتك." },
+      { title: "خطوات صغيرة، أيام مشرقة", meta: "٨ دقائق • إيجابية", cat: "إيجابية", desc: "جرعة طاقة وإيجابية لتعزيز مزاجك أثناء المشي اليومي." },
+      { title: "لحظة امتنان", meta: "١٠ دقائق • دينية", cat: "دينية", desc: "تأملات هادئة في نعم الحياة والسكينة مع كل خطوة." },
+      { title: "بوابات المدينة القديمة", meta: "١٥ دقيقة • تاريخ", cat: "تاريخ", desc: "قصص من أزقة المدن التاريخية وتفاصيل الحياة اليومية قديماً." }
+    ];
+
+    let activeStory = stories[0];
+    let returnScreen = "s8";
+    const allScreens = ["s1","s2","s3","s4","s5","s6","s7","s8","s9","s12","s13","s14","s15"];
+
+    window.frictionLogSensor = new WalkingClubSensor({
+      dwellMs: 3500,
+      errorThreshold: 2,
+      onAdapt: (type) => {
+        if (type === "hesitation") {
+          document.getElementById("phone").classList.add("simplified-mode");
+        }
+        if (type === "errors") {
+          document.documentElement.classList.add("high-contrast-mode");
+        }
+      }
+    });
+
+    function go(id) {
+      allScreens.forEach((sc) => {
+        document.getElementById(sc).classList.toggle("hidden", sc !== id);
+      });
+      const hideNav = ["s1","s2","s3","s8","s9"].includes(id);
+      document.getElementById("bnav").classList.toggle("hidden", hideNav);
+      document.querySelectorAll(".bnav-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.screen === id);
+      });
+    }
+
+    function applyStory(st) {
+      activeStory = st;
+      document.getElementById("s4-story-title").textContent = st.title;
+      document.getElementById("s4-story-meta").textContent = st.meta;
+      document.getElementById("s8-story").textContent = st.title;
+      document.getElementById("s8-play-state").textContent = `قيد التشغيل • ${st.cat}`;
+    }
+
+    function renderLibrary(cat = "الكل") {
+      const box = document.getElementById("s5-list");
+      const items = cat === "الكل" ? stories : stories.filter((s) => s.cat === cat);
+      box.innerHTML = "";
+      items.forEach((st) => {
+        const card = document.createElement("div");
+        card.className = "card story-item";
+        card.innerHTML = `<div><strong>${st.title}</strong><div class="cap">${st.meta}</div></div><div class="thumb"></div>`;
+        card.addEventListener("click", () => {
+          document.getElementById("s6-title").textContent = st.title;
+          document.getElementById("s6-meta").textContent = st.meta;
+          document.getElementById("s6-desc").textContent = st.desc;
+          document.getElementById("s6-select").onclick = () => {
+            applyStory(st);
+            go("s4");
+          };
+          go("s6");
+        });
+        box.appendChild(card);
+      });
+    }
+
+    // S1 -> S2 -> S3 -> S4
+    document.getElementById("s1").addEventListener("click", () => go("s2"));
+    document.getElementById("s2-start").addEventListener("click", () => go("s3"));
+    document.getElementById("s3-allow").addEventListener("click", () => {
+      document.getElementById("e1-banner").classList.add("hidden");
+      go("s4");
+    });
+    document.getElementById("s3-deny").addEventListener("click", () => {
+      document.getElementById("e1-banner").classList.remove("hidden");
+      document.getElementById("s4-steps").textContent = "٠";
+      go("s4");
+    });
+
+    document.getElementById("e1-enable").addEventListener("click", () => {
+      document.getElementById("e1-banner").classList.add("hidden");
+      document.getElementById("s4-steps").textContent = "٤,٢١٥";
+    });
+    document.getElementById("e1-later").addEventListener("click", () => {
+      document.getElementById("e1-banner").classList.add("hidden");
+    });
+
+    document.getElementById("s4-gear").addEventListener("click", () => go("s7"));
+    document.getElementById("s4-open-story").addEventListener("click", () => {
+      renderLibrary("الكل");
+      go("s5");
+    });
+    document.getElementById("s4-start-walk").addEventListener("click", () => go("s8"));
+
+    document.getElementById("goal-save").addEventListener("click", () => {
+      const inp = document.getElementById("goal-input");
+      const err = document.getElementById("goal-err");
+      const val = Number(inp.value);
+      if (!val || val < 1000 || val > 30000) {
+        err.textContent = "أدخل هدفاً صحيحاً بين 1,000 و 30,000 خطوة.";
+        err.classList.remove("hidden");
+        window.frictionLogSensor.recordError(inp, "قيمة الهدف خارج النطاق");
+        return;
+      }
+      err.classList.add("hidden");
+      document.getElementById("s4-goal-text").textContent = `من ${val.toLocaleString("ar-SA")} خطوة • هدف محدّث`;
+    });
+
+    document.querySelectorAll("#s5-filters .chip").forEach((ch) => {
+      ch.addEventListener("click", () => {
+        document.querySelectorAll("#s5-filters .chip").forEach((x) => x.classList.remove("active"));
+        ch.classList.add("active");
+        renderLibrary(ch.dataset.cat);
+      });
+    });
+
+    document.getElementById("s6-back").addEventListener("click", () => go("s5"));
+    document.getElementById("s7-back").addEventListener("click", () => go("s4"));
+
+    document.querySelectorAll("[data-scale]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-scale]").forEach((x) => x.classList.remove("active"));
+        btn.classList.add("active");
+        document.body.style.fontSize = btn.dataset.scale === "large" ? "16px" : btn.dataset.scale === "small" ? "13px" : "14px";
+      });
+    });
+
+    document.getElementById("s8-pause").addEventListener("click", () => go("s9"));
+    document.getElementById("s9-resume").addEventListener("click", () => go("s8"));
+
+    document.getElementById("s8-end").addEventListener("click", () => {
+      returnScreen = "s8";
+      document.getElementById("s10-modal").classList.remove("hidden");
+    });
+    document.getElementById("s9-end").addEventListener("click", () => {
+      returnScreen = "s9";
+      document.getElementById("s10-modal").classList.remove("hidden");
+    });
+    document.getElementById("s10-cancel").addEventListener("click", () => {
+      document.getElementById("s10-modal").classList.add("hidden");
+      go(returnScreen);
+    });
+    document.getElementById("s10-confirm").addEventListener("click", () => {
+      document.getElementById("s10-modal").classList.add("hidden");
+      go("s12");
+    });
+
+    document.getElementById("s8-sim-milestone").addEventListener("click", () => {
+      document.getElementById("s11-banner").classList.remove("hidden");
+    });
+    document.getElementById("s11-later").addEventListener("click", () => {
+      document.getElementById("s11-banner").classList.add("hidden");
+    });
+    document.getElementById("s11-open").addEventListener("click", () => {
+      document.getElementById("s11-banner").classList.add("hidden");
+      go("s15");
+    });
+
+    document.getElementById("s8-sim-e2").addEventListener("click", () => {
+      document.getElementById("e2-banner").classList.remove("hidden");
+      document.getElementById("s8-play-state").textContent = "تعذر تحميل القصة";
+      window.frictionLogSensor.recordError(document.getElementById("s8-player"), "فشل تحميل القصة E2");
+    });
+    document.getElementById("e2-retry").addEventListener("click", () => {
+      document.getElementById("e2-banner").classList.add("hidden");
+      document.getElementById("s8-play-state").textContent = `قيد التشغيل • ${activeStory.cat}`;
+    });
+    document.getElementById("e2-other").addEventListener("click", () => {
+      document.getElementById("e2-banner").classList.add("hidden");
+      renderLibrary("الكل");
+      go("s5");
+    });
+
+    document.getElementById("s12-progress").addEventListener("click", () => go("s13"));
+    document.getElementById("s12-done").addEventListener("click", () => go("s4"));
+
+    document.getElementById("s13-week").addEventListener("click", () => {
+      document.getElementById("s13-week").classList.add("active");
+      document.getElementById("s13-day").classList.remove("active");
+      document.getElementById("s13-week-box").classList.remove("hidden");
+      document.getElementById("e6-empty").classList.add("hidden");
+    });
+    document.getElementById("s13-day").addEventListener("click", () => {
+      document.getElementById("s13-day").classList.add("active");
+      document.getElementById("s13-week").classList.remove("active");
+      document.getElementById("s13-week-box").classList.add("hidden");
+      document.getElementById("e6-empty").classList.remove("hidden");
+    });
+    document.getElementById("e6-start").addEventListener("click", () => go("s8"));
+
+    document.getElementById("s14-open-reward").addEventListener("click", () => go("s15"));
+    document.getElementById("s15-back").addEventListener("click", () => go("s14"));
+    document.getElementById("s15-play").addEventListener("click", () => {
+      applyStory({ title: "على هدي النجوم", meta: "١٤ دقيقة • تاريخ محلي", cat: "تاريخ" });
+      go("s8");
+    });
+    document.getElementById("s15-save").addEventListener("click", () => {
+      applyStory({ title: "على هدي النجوم", meta: "١٤ دقيقة • تاريخ محلي", cat: "تاريخ" });
+      go("s4");
+    });
+
+    document.querySelectorAll(".bnav-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const dest = btn.dataset.screen;
+        if (dest === "s5") renderLibrary("الكل");
+        go(dest);
+      });
+    });
+
+    renderLibrary("الكل");
+    go("s1");
+  </script>
+</body>
+</html>
