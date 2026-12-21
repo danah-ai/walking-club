@@ -62,6 +62,24 @@
       color: #E2E2E2 !important;
     }
 
+    html.high-contrast-mode .circle-stat,
+    html.high-contrast-mode .banner-warn,
+    html.high-contrast-mode .banner-err,
+    html.high-contrast-mode .milestone-toast,
+    html.high-contrast-mode .hero-green,
+    html.high-contrast-mode input {
+      background: #000000 !important;
+      color: #FFFFFF !important;
+      border: 2px solid #FFFFFF !important;
+    }
+    html.high-contrast-mode .big-num,
+    html.high-contrast-mode .banner-err .cap { color: #FFFFFF !important; }
+    html.high-contrast-mode .bnav-btn.active { color: #000000; }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; animation: none !important; }
+    }
+
     .simplified-mode .secondary-ui {
       display: none !important;
     }
@@ -635,7 +653,7 @@
         </div>
       </div>
 
-      <div class="card secondary-ui">
+      <div class="card">
         <label for="goal-input" class="cap" style="font-weight:700; display:block;">
           تعديل هدف اليوم
         </label>
@@ -645,11 +663,13 @@
             type="number"
             placeholder="١,٠٠٠ إلى ٣٠,٠٠٠"
             data-track-id="goal-input"
+            aria-invalid="false"
+            aria-describedby="goal-err"
             style="flex:1; height:40px; border-radius:10px; border:1px solid #C6D5CD; padding:0 10px; font-family:var(--font);"
           />
           <button type="button" class="chip active" id="goal-save" data-track-id="save-goal">حفظ</button>
         </div>
-        <div class="banner-err hidden" id="goal-err" style="margin-top:8px;"></div>
+        <div class="banner-err hidden" role="alert" id="goal-err" style="margin-top:8px;"></div>
       </div>
     </div>
 
@@ -703,6 +723,10 @@
         </div>
       </div>
       <div class="card">
+        <strong style="font-size:14px; display:block; margin-bottom:8px;">التباين العالي</strong>
+        <button type="button" class="chip" id="contrast-toggle" aria-pressed="false">تشغيل / إيقاف</button>
+      </div>
+      <div class="card">
         <strong style="font-size:14px; display:block; margin-bottom:8px;">حجم الخط</strong>
         <div class="chips">
           <button type="button" class="chip" data-scale="small">صغير</button>
@@ -722,7 +746,7 @@
         <span class="pill-green" id="s8-status">مباشر</span>
       </div>
 
-      <div class="milestone-toast hidden" id="s11-banner">
+      <div class="milestone-toast hidden" role="status" aria-live="polite" id="s11-banner">
         <div>
           <strong>وصلت إلى إنجاز جديد</strong>
           <div class="cap">تم فتح قصة مكافأة جديدة.</div>
@@ -769,7 +793,7 @@
         </div>
       </div>
 
-      <div class="banner-err hidden" id="e2-banner">
+      <div class="banner-err hidden" role="alert" id="e2-banner">
         <strong>تعذر تحميل القصة</strong>
         <p class="cap" style="color:var(--error);">خطواتك ما زالت تُحسب تلقائياً دون توقف.</p>
         <div style="display:flex; gap:8px; margin-top:8px;">
@@ -914,8 +938,8 @@
 
     <!-- S10: نافذة تأكيد إنهاء الجولة -->
     <div class="overlay hidden" id="s10-modal">
-      <div class="modal-card">
-        <h2 class="h2">هل تريد إنهاء الجولة؟</h2>
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="s10-title">
+        <h2 class="h2" id="s10-title">هل تريد إنهاء الجولة؟</h2>
         <p class="muted">سيتم حفظ تقدمك الحالي وإظهار ملخص الجولة.</p>
         <button type="button" class="btn-del" id="s10-confirm">إنهاء الجولة</button>
         <button type="button" class="btn-sec" id="s10-cancel">إلغاء</button>
@@ -964,12 +988,12 @@
       _bind() {
         document.addEventListener("pointerenter", (e) => {
           const el = e.target.closest?.("[data-track-id]");
-          if (el) this._start(el);
+          if (el && el === e.target) this._start(el);
         }, true);
 
         document.addEventListener("pointerleave", (e) => {
           const el = e.target.closest?.("[data-track-id]");
-          if (el && el === this.target) this._stop();
+          if (el && el === e.target && el === this.target) this._stop();
         }, true);
 
         document.addEventListener("focusin", (e) => {
@@ -1024,9 +1048,17 @@
           document.getElementById("phone").classList.add("simplified-mode");
         }
         if (type === "errors") {
-          document.documentElement.classList.add("high-contrast-mode");
+          setContrast(true);
         }
       }
+    });
+
+    function setContrast(on) {
+      document.documentElement.classList.toggle("high-contrast-mode", on);
+      document.getElementById("contrast-toggle").setAttribute("aria-pressed", String(on));
+    }
+    document.getElementById("contrast-toggle").addEventListener("click", () => {
+      setContrast(!document.documentElement.classList.contains("high-contrast-mode"));
     });
 
     function go(id) {
@@ -1105,10 +1137,12 @@
       if (!val || val < 1000 || val > 30000) {
         err.textContent = "أدخل هدفاً صحيحاً بين 1,000 و 30,000 خطوة.";
         err.classList.remove("hidden");
+        inp.setAttribute("aria-invalid", "true");
         window.frictionLogSensor.recordError(inp, "قيمة الهدف خارج النطاق");
         return;
       }
       err.classList.add("hidden");
+      inp.setAttribute("aria-invalid", "false");
       document.getElementById("s4-goal-text").textContent = `من ${val.toLocaleString("ar-SA")} خطوة • هدف محدّث`;
     });
 
@@ -1215,6 +1249,30 @@
 
     renderLibrary("الكل");
     go("s1");
+  </script>
+  <script type="module">
+    // Firebase: save friction events to Cloud Firestore
+    const firebaseConfig = {
+      apiKey: "AIzaSyBPO8yMer2HOxwRhi0Ab-5c7eg-cizLN7Y",
+      authDomain: "walking-club-5dedb.firebaseapp.com",
+      projectId: "walking-club-5dedb",
+      appId: "1:309059192549:web:b4348bc9e09310673e760c"
+    };
+
+    if (!firebaseConfig.apiKey.startsWith("PASTE")) {
+      const base = "https://www.gstatic.com/firebasejs/13.2.0/";
+      const { initializeApp } = await import(base + "firebase-app.js");
+      const { getFirestore, collection, addDoc, serverTimestamp } = await import(base + "firebase-firestore.js");
+      const db = getFirestore(initializeApp(firebaseConfig));
+
+      const logs = window.frictionLogSensor.logs;
+      const save = (e) => addDoc(collection(db, "frictionLogs"), { ...e, createdAt: serverTimestamp() })
+        .then(() => console.log("Saved to Firestore:", e.type, e.target))
+        .catch((err) => console.warn("Firestore save failed:", err.message));
+
+      logs.forEach(save);
+      logs.push = (e) => { save(e); return Array.prototype.push.call(logs, e); };
+    }
   </script>
 </body>
 </html>
