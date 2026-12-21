@@ -1,0 +1,21 @@
+{
+  "name": "walking-club",
+  "version": "1.0.0",
+  "description": "Smart Walking Experience - HCI 2011 User Interface Design",
+  "type": "module",
+  "scripts": {
+    "dev": "echo 'Open index.html in your browser'",
+    "build": "echo 'No build step required for vanilla HTML project'"
+  },
+  "keywords": [
+    "walking",
+    "fitness",
+    "hci",
+    "accessibility"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@vercel/analytics": "^1.6.1"
+  }
+}
