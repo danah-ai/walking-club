@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لوحة مراقبة نادي المشي — Live Firestore</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Cairo', sans-serif; background: #F7FAF8; color: #14211B; padding: 24px; margin: 0; }
+    .wrap { max-width: 900px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .card { background: #fff; border: 1px solid #E5EEE9; border-radius: 16px; padding: 16px; }
+    .num { font-size: 28px; font-weight: 700; color: #1B6B45; }
+    table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 16px; overflow: hidden; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid #E5EEE9; text-align: right; font-size: 13px; }
+    th { background: #E3F2EA; color: #124A30; }
+    .status { font-size: 12px; color: #5A6B62; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div>
+      <h1>لوحة المراقبة الحية — Walking Club</h1>
+      <div class="status" id="status">جاري الاتصال بـ Firestore...</div>
+    </div>
+
+    <div class="grid">
+      <div class="card"><div class="status">إجمالي السجلات</div><div class="num" id="total-logs">0</div></div>
+      <div class="card"><div class="status">تردد (hesitation)</div><div class="num" id="hesitation-count">0</div></div>
+      <div class="card"><div class="status">أخطاء (error)</div><div class="num" id="error-count">0</div></div>
+    </div>
+
+    <div class="card" style="padding:0;">
+      <table>
+        <thead>
+          <tr>
+            <th>النوع</th>
+            <th>العنصر (target)</th>
+            <th>الرسالة</th>
+            <th>الوقت</th>
+          </tr>
+        </thead>
+        <tbody id="logs-body"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script type="module">
+    const firebaseConfig = {
+      apiKey: "AIzaSyBPO8yMer2HOxwRhi0Ab-5c7eg-cizLN7Y",
+      authDomain: "walking-club-5dedb.firebaseapp.com",
+      projectId: "walking-club-5dedb",
+      appId: "1:309059192549:web:b4348bc9e09310673e760c"
+    };
+
+    const base = "https://www.gstatic.com/firebasejs/13.2.0/";
+    const { initializeApp } = await import(base + "firebase-app.js");
+    const { getFirestore, collection, query, orderBy, limit, onSnapshot } = await import(base + "firebase-firestore.js");
+
+    const db = getFirestore(initializeApp(firebaseConfig));
+    const q = query(collection(db, "frictionLogs"), orderBy("createdAt", "desc"), limit(50));
+
+    onSnapshot(q, (snap) => {
+      const rows = [];
+      let hesitations = 0;
+      let errors = 0;
+
+      snap.forEach((doc) => {
+        const d = doc.data();
+        if (d.type === "hesitation") hesitations++;
+        if (d.type === "error") errors++;
+        const when = d.createdAt?.toDate ? d.createdAt.toDate().toLocaleString("ar-SA") : (d.time || "-");
+        rows.push(`<tr><td>${d.type || "-"}</td><td>${d.target || "-"}</td><td>${d.msg || "-"}</td><td>${when}</td></tr>`);
+      });
+
+      document.getElementById("total-logs").textContent = snap.size;
+      document.getElementById("hesitation-count").textContent = hesitations;
+      document.getElementById("error-count").textContent = errors;
+      document.getElementById("logs-body").innerHTML = rows.join("") || `<tr><td colspan="4">لا توجد سجلات</td></tr>`;
+      document.getElementById("status").textContent = "متصل حي عبر onSnapshot (frictionLogs)";
+    }, (err) => {
+      document.getElementById("status").textContent = "تعذر القراءة: " + err.message;
+    });
+  </script>
+</body>
+</html>
